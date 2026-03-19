@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Visualizer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Product Visualizer</h1>
+        <div class="muted">Тестовый UI для проверки логики рендера</div>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Каталог</h2>
+          <div class="row">
+            <button id="seedBtn">Seed demo</button>
+            <button id="refreshBtn">Refresh</button>
+          </div>
+          <label class="label">Товар</label>
+          <select id="productSelect"></select>
+
+          <label class="label">Вариант (SKU)</label>
+          <select id="variantSelect"></select>
+
+          <label class="label">Зона</label>
+          <select id="zoneSelect"></select>
+
+          <label class="label">Шаблон (картинка футболки/товара)</label>
+          <div id="stage" class="stage">
+            <img id="templateImg" alt="template" />
+            <div id="zoneBox" class="zoneBox" aria-hidden="true"></div>
+            <img id="logoOverlay" alt="" class="logoOverlay" draggable="false" />
+          </div>
+
+          <h3 class="h3">Добавить вариант с реальным шаблоном</h3>
+          <input id="templateInput" type="file" accept=".png,.jpg,.jpeg" />
+          <div class="row">
+            <div class="field">
+              <label class="label">Или выбрать из `media/templates`</label>
+              <select id="templateSelect"></select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label">SKU</label>
+              <input id="skuInput" type="text" value="TSHIRT-REAL-1" />
+            </div>
+            <div class="field">
+              <label class="label">Цвет</label>
+              <input id="colorInput" type="text" value="white" />
+            </div>
+            <div class="field">
+              <label class="label">Материал</label>
+              <input id="materialInput" type="text" value="cotton" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label">Width</label>
+              <input id="wInput" type="number" value="900" step="10" />
+            </div>
+            <div class="field">
+              <label class="label">Height</label>
+              <input id="hInput" type="number" value="900" step="10" />
+            </div>
+          </div>
+          <div class="row">
+            <button id="addVariantBtn">Add variant</button>
+            <button id="addVariantFromTemplateBtn">Use selected template</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Логотип</h2>
+          <input id="logoInput" type="file" accept=".png,.jpg,.jpeg,.svg" />
+
+          <div class="row">
+            <div class="field">
+              <label class="label">X</label>
+              <input id="xInput" type="number" value="0" step="1" />
+            </div>
+            <div class="field">
+              <label class="label">Y</label>
+              <input id="yInput" type="number" value="0" step="1" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="label">Scale</label>
+              <input id="scaleInput" type="number" value="1" step="0.05" min="0.1" />
+            </div>
+            <div class="field">
+              <label class="label">Rotate (deg)</label>
+              <input id="rotInput" type="number" value="0" step="1" />
+            </div>
+          </div>
+
+          <label class="row checkbox">
+            <input id="mirrorInput" type="checkbox" />
+            Mirror
+          </label>
+
+          <div class="row">
+            <button id="previewBtn">Preview PNG</button>
+            <button id="saveBtn">Save design</button>
+            <button id="renderSavedBtn">Render saved</button>
+          </div>
+
+          <div class="muted" id="sessionBox"></div>
+          <div class="muted" id="designBox"></div>
+        </div>
+
+        <div class="card span2">
+          <h2>Preview</h2>
+          <img id="previewImg" alt="preview" />
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

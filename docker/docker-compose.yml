@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: visualizer
+      POSTGRES_PASSWORD: visualizer
+      POSTGRES_DB: visualizer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://visualizer:visualizer@db:5432/visualizer
+      MEDIA_ROOT: /app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - media:/app/media
+
+volumes:
+  pgdata:
+  media:
+
